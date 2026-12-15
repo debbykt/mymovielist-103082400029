@@ -1,10 +1,13 @@
 import 'dart:typed_data';
+
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../controllers/film_controller.dart';
 import '../models/film.dart';
 
+//Halaman untuk mengambil foto
 class KameraPage extends StatefulWidget {
   final Film film;
 
@@ -15,22 +18,27 @@ class KameraPage extends StatefulWidget {
 }
 
 class _KameraPageState extends State<KameraPage> {
+  //Menyimpan controller kamera
   CameraController? _cameraController;
   List<CameraDescription> _daftarKamera = [];
 
+  //Menyimpan lokasi file foto, data foto, dan pesan kesalahan
   String? _fotoPath;
   Uint8List? _fotoBytes;
   String? _pesanError;
 
+  //Mengatur kondisi kesiapan kamera dan proses pengambilan foto
   bool _kameraSiap = false;
   bool _sedangMemproses = false;
 
   @override
   void initState() {
     super.initState();
+    //Inisialisasi kamera saat halaman pertama kali dibuka
     _mulaiKamera();
   }
 
+  //Mencari kamera yang tersedia dan membuat kamera belakang sebagai awal
   Future<void> _mulaiKamera() async {
     try {
       _daftarKamera = await availableCameras();
@@ -90,6 +98,7 @@ class _KameraPageState extends State<KameraPage> {
     }
   }
 
+  //Mengganti kamera belakang dan depan
   Future<void> _gantiKamera() async {
     if (_daftarKamera.length < 2 || _sedangMemproses) {
       return;
@@ -105,6 +114,7 @@ class _KameraPageState extends State<KameraPage> {
     await _pasangKamera(kameraBerikutnya);
   }
 
+  //Mengambil foto menggunakan kamera
   Future<void> _ambilFoto() async {
     if (!_kameraSiap || _cameraController == null || _sedangMemproses) {
       return;
@@ -125,6 +135,7 @@ class _KameraPageState extends State<KameraPage> {
         _fotoBytes = bytes;
       });
     } catch (e) {
+      //Menampilkan pemberitahuan apabila pengambilan foto gagal
       Get.snackbar(
         'Gagal Mengambil Foto',
         'Terjadi kesalahan saat mengambil foto.',
@@ -140,6 +151,7 @@ class _KameraPageState extends State<KameraPage> {
     }
   }
 
+  //Menampilkan preview foto
   Future<void> _lihatFoto() async {
     if (_fotoBytes == null || _fotoPath == null) {
       return;
