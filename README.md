@@ -100,17 +100,12 @@ Hasil pengujian terakhir :
 
 ## Screenshot Aplikasi
 
-1. Halaman Beranda
-![Beranda](docs/screenshots/01-beranda.png)
+1. Halaman Beranda (docs/screenshots/01-beranda.png)
 
-2. Halaman Daftar Film
-![Daftar Film](docs/screenshots/02-daftar-film.png)
+2. Halaman Daftar Film (docs/screenshots/02-daftar-film.png)
 
-3. Form Tambah Film
-![Tambah Film](docs/screenshots/03-tambah-film.png)
+3. Form Tambah Film (docs/screenshots/03-tambah-film.png)
 
-4. Halaman Detail Film
-![Detail Film](docs/screenshots/04-detail-film.png)
+4. Halaman Detail Film (docs/screenshots/04-detail-film.png)
 
-5. Halaman Profil
-![Profil](docs/screenshots/05-profil.png)
+5. Halaman Profil (docs/screenshots/05-profil.png)
