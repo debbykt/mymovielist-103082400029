@@ -1,12 +1,15 @@
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../models/film.dart';
 import '../controllers/film_controller.dart';
 import 'film_edit_page.dart';
 import 'kamera_page.dart';
 
+//Halaman untuk menampilkan informasi film
 class FilmDetailPage extends StatelessWidget {
   final Film film;
 
@@ -54,6 +57,7 @@ class FilmDetailPage extends StatelessWidget {
           ),
           centerTitle: true,
           actions: [
+            //Membuka halaman edit dengan data film baru
             IconButton(
               onPressed: () {
                 Get.to(FilmEditPage(film: filmTerbaru));
@@ -64,6 +68,7 @@ class FilmDetailPage extends StatelessWidget {
           ],
         ),
 
+        //Membuka halaman kamera
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () {
             Get.to(() => KameraPage(film: filmTerbaru));
@@ -74,6 +79,7 @@ class FilmDetailPage extends StatelessWidget {
           label: const Text('Ambil Foto Poster'),
         ),
 
+        //Menampilkan poster, informasi, rating, tanggal, dan catatan film
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -113,6 +119,7 @@ class FilmDetailPage extends StatelessWidget {
 
               const SizedBox(height: 20),
 
+              //Menampilkan rating dan tanggal film
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -166,6 +173,7 @@ class FilmDetailPage extends StatelessWidget {
 
               const SizedBox(height: 8),
 
+              //Menampilkan catatan
               Card(
                 child: Container(
                   width: double.infinity,
