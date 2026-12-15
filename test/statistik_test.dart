@@ -54,5 +54,28 @@ void main() {
       expect(hasil[0].judul, 'Titanic');
       expect(hasil[1].judul, 'Avengers');
     });
+
+    test('Film dengan rating tepat pada batas minimum tetap masuk favorit', () {
+      final hasil = filterFavorit(daftarFilm, 8.5);
+
+      expect(hasil.length, 2);
+      expect(hasil[0].judul, 'Titanic');
+      expect(hasil[1].judul, 'Avengers');
+    });
+
+    test('Daftar film kosong menghasilkan daftar favorit kosong', () {
+      final hasil = filterFavorit([], 8.0);
+
+      expect(hasil, isEmpty);
+    });
+
+    test('Semua film favorit diurutkan dari rating tertinggi', () {
+      final hasil = filterFavorit(daftarFilm, 7.0);
+
+      expect(hasil.length, 3);
+      expect(hasil[0].rating, 9.0);
+      expect(hasil[1].rating, 8.5);
+      expect(hasil[2].rating, 7.5);
+    });
   });
 }
